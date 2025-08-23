@@ -3,6 +3,9 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
 import { List } from "./List";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
+
 
 function App() {
   let [text, updateText] = useState("");
@@ -17,6 +20,10 @@ function App() {
     updateText(newInput);
   }
   function add() {
+    if (text === "") {
+      return;
+    }
+
     let item = {
       name: text,
     };
@@ -24,14 +31,39 @@ function App() {
 
     clone.push(item);
     updateListItems(clone);
-    updateText(""); //Deja vacio después de hacer click en agregar
+    updateText(""); //Deja vacío después de hacer click en agregar
   }
+
+  function erase(itemToDelete) {
+    for (let index = 0; index < listItems.length; index++) {
+        if (listItems[index].name === itemToDelete) {
+          let clone = [...listItems];
+          clone.splice(index, 1);
+          updateListItems(clone);
+        }
+      }
+    }
+  
   return (
     <>
       <h1>To Do List</h1>
       <input type="text" value={text} onChange={change} />
       <button onClick={add}>Agregar</button>
-      <List listItems={listItems}></List>
+      <ul>
+        {listItems.map((item) => {
+          return (
+            <div>
+              <li>
+                {item.name}
+                <button onClick={() => erase(item.name)}>
+                  {" "}
+                  <FontAwesomeIcon icon={faTrashCan} />
+                </button>
+              </li>
+            </div>
+          );
+        })}
+      </ul>
     </>
   );
 }
